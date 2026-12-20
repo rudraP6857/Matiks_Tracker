@@ -1,0 +1,71 @@
+MATIKS STREAK STUDIO - LOCAL WINDOWS QUICK START
+
+1. EXTRACT AND RUN
+
+   Extract the ZIP to a normal folder, for example C:\Matiks-Streak-Studio.
+   Double-click start.bat. No commands are required.
+   Wait for setup. The browser opens automatically, usually at http://localhost:3000.
+   If port 3000 is busy, use the URL printed in the CMD window.
+   Keep the CMD window open. Closing it stops the app and its embedded database.
+   Closing only the website tab does NOT stop the server. Ctrl+C also stops it.
+
+   The first run needs internet for npm packages and, if needed, portable Node.js
+   or embedded MongoDB. Windows 10/11 64-bit is recommended. No administrator
+   rights are required. If another copy is already running, close its original
+   CMD window first. If MongoDB cannot start, local JSON storage is used.
+
+2. CONNECT MATIKS WITHOUT COPYING TOKENS
+
+   A. Sign in to https://matiks.com/ in Chrome or Edge.
+   B. In Streak Studio, open Help & getting started > Set up browser bridge.
+   C. Click Generate setup code, then Copy setup code. Do not share this code.
+   D. Open chrome://extensions (Chrome) or edge://extensions (Edge).
+      Enable Developer mode > Load unpacked > select the browser-bridge folder
+      inside the extracted project (not the ZIP file).
+   E. Click the extension icon, paste the setup code, and click Connect.
+   F. In Streak Studio, choose Track account and enter your real Matiks username.
+
+   You do NOT need to leave a Matiks tab open yourself. The extension opens a
+   temporary background tab only when renewal is needed and closes it after
+   success if it opened it. It does not close tabs you opened yourself.
+
+   Keep Chrome/Edge and the local app running. It cannot renew while your laptop
+   or browser is off. If Matiks logs you out, open Matiks and sign in again;
+   no token copying is needed. The bridge does not read cookies or passwords.
+   It is local-only, not a Vercel/cloud bridge. No native refresh token is needed.
+
+3. MANUAL RUN (OPTIONAL)
+
+   Requires Node.js 20.19 or newer:
+     npm install
+     npm run dev
+   Open http://localhost:3000.
+
+   To serve the built app locally:
+     npm run build
+     npm start
+
+   No .env file is required for the browser bridge. The ZIP includes a prebuilt
+   dist/ folder. If you use manual token setup, copy .env.example to .env (not
+   .env.txt). Never share tokens or put them in frontend VITE_ variables.
+
+4. TROUBLESHOOTING
+
+   - If setup fails, read .runtime/server.out.log and .runtime/server.err.log.
+   - If the extension says the tracker is unavailable, start start.bat and check
+     the URL/port in the setup code. Regenerate the code if the port changed.
+   - If pairing was rejected, generate a new setup code and reconnect.
+   - If Matiks signs you out, sign in there again and click Sync now.
+   - After replacing this ZIP, reload the unpacked extension in your browser.
+   - Keep data/ if you want to retain settings and pairing. It is not in the ZIP.
+
+5. TESTS (OPTIONAL)
+
+   npm test
+   npm run build
+   npm run format:check
+   npm run test:ui       (dev server must be running on port 3000)
+   npm run test:bridge   (mocked Matiks; no real account needed)
+
+The app uses real Matiks data only. It never invents completion history.
+No Vercel deployment was performed. The current bridge is localhost-only.
