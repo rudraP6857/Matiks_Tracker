@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Matiks Streak Studio Bridge</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Matiks Streak Studio Bridge</h1>
+    <p>
+      Opt-in automatic renewal for your own Matiks session. No cookies, passwords, or tokens are copied
+      manually.
+    </p>
+    <label for="setup">Paste the setup code from Streak Studio</label
+    ><textarea
+      id="setup"
+      placeholder='{"url":"http://localhost:3000","key":"..."}'
+      spellcheck="false"
+    ></textarea>
+    <div class="row">
+      <button id="connect">Connect</button><button id="sync" class="secondary">Sync now</button
+      ><button id="open" class="secondary">Open Matiks</button
+      ><button id="disconnect" class="secondary">Disconnect</button>
+    </div>
+    <div class="status" role="status">
+      <strong id="state">Not paired</strong
+      ><span id="message">Generate a setup code in Streak Studio, then paste it here.</span>
+    </div>
+    <p class="muted">
+      Keep Chrome/Edge running and signed in to Matiks. You do not need to leave a Matiks tab open; the bridge
+      opens one temporarily when needed. If Matiks logs you out, sign in there again.
+    </p>
+    <script src="popup.js"></script>
+  </body>
+</html>

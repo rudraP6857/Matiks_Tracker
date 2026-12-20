@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  background: #111322;
+  color: #f4f3ff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 350px;
+  margin: 0;
+  padding: 18px;
+}
+h1 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a9abc3;
+  margin: 0 0 12px;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  border: 1px solid #34374f;
+  border-radius: 8px;
+  background: #1a1d31;
+  color: #fff;
+  padding: 9px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font: 600 12px system-ui;
+  cursor: pointer;
+  background: #8b6cf2;
+  color: white;
+}
+button.secondary {
+  background: #272b45;
+  color: #e8e7ff;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.status {
+  margin-top: 13px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #1a1d31;
+  border: 1px solid #34374f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.status strong {
+  display: block;
+  color: #e8e7ff;
+}
+.muted {
+  font-size: 11px;
+  color: #9a9db8;
+  margin-top: 8px;
+}
+a {
+  color: #b9a8ff;
+}

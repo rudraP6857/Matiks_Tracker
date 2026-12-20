@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Matiks Streak Studio Bridge",
+  "version": "1.1.0",
+  "description": "Opt-in renewal of your own Matiks session for the local Streak Studio tracker. No cookies or passwords are copied.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://matiks.com/*",
+    "https://www.matiks.com/*",
+    "https://api.matiks.org/*",
+    "https://api.matiks.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://matiks.com/*", "https://www.matiks.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Matiks Streak Studio Bridge",
+    "default_icon": { "128": "icon.png" }
+  },
+  "icons": { "128": "icon.png" }
+}
